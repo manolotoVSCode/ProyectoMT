@@ -205,7 +205,7 @@ const PROFILE = {
   linkedin: "https://www.linkedin.com/in/manueldelatorrerod/",
   // stack: lenguajes y herramientas; featured: tarjeta destacada (ocupa dos columnas)
   // since: cuándo empezó (año-mes); los destacados van primero y el resto del más nuevo al más antiguo
-  // platforms: "iphone", "android", "mac", "web", "sheets", "ia" o "electricidad" (alimentan los filtros y las cifras)
+  // platforms: "iphone", "android", "mac", "web", "sheets", "tv", "ia" o "electricidad" (alimentan los filtros y las cifras)
   // links: "web", "store", "play", "mail" o "github"; si falta el de la App Store, se deja vacío
   // es.name / en.name: nombre por idioma, si cambia; agents: lista opcional de agentes con su diagrama
   // shots (webs): en lugar de imgs, cada captura con su título y explicación; { phones: [...] } junta dos del iPhone en una fila y { phone } pone una sola
@@ -480,6 +480,22 @@ const PROFILE = {
       links: [], // de uso personal
       es: { name: "Claudio y su panel", tag: "Mi agente personal en Claude Code y la app de Mac para controlarlo.", desc: "Claudio es un agente de Claude Code que revisa lo que le pida, ya sea código, un documento, un correo, un deploy o una base de datos, delegando en los subagentes, skills y conectores adecuados, y responde primero con la conclusión y luego con la evidencia. Al terminar, lee esa primera frase en voz alta con una voz de macOS. Revisar es leer: un hook bloquea cualquier edición o comando que cambie algo mientras el modo edición esté apagado, y un interruptor general lo deja sin herramientas. ClaudioPanel es una app nativa de Mac en SwiftUI que muestra a su equipo como un organigrama, con un muñeco de fieltro por cargo, el flujo de cada encargo y la ficha de cada cargo, y todas sus capacidades con su estado. Desde ahí se manejan esos interruptores, la voz, el modo para mantener el Mac despierto y los plugins de Claude Code. Antes de cada cambio guarda una copia de la configuración." },
       en: { name: "Claudio and its panel", tag: "My personal agent in Claude Code and the Mac app to control it.", desc: "Claudio is a Claude Code agent that reviews whatever I ask, whether it's code, a document, an email, a deploy or a database, delegating to the right subagents, skills and connectors, and answers with the conclusion first and the evidence after. When it finishes, it reads that first sentence aloud with a macOS voice. Reviewing means reading: a hook blocks any edit or command that changes something while edit mode is off, and a master switch leaves it with no tools at all. ClaudioPanel is a native SwiftUI Mac app that shows its team as an org chart, with a felt figure for each role, the flow of each request and a card for each role, plus all its capabilities with their status. From there I handle those switches, the voice, keeping the Mac awake and the Claude Code plugins. Before each change it backs up the configuration." } },
+    { id: "garohometv", since: "2026-11", wide: true, name: "GaRoHomeTV", platforms: ["tv"], icon: "img/icons/garohometv.svg",
+      stack: ["Kotlin", "Android", "Fire OS", "TMDB API"],
+      shots: [
+        { src: "img/garohometv-1.webp",
+          es: { title: "Sesión Kids", text: "Fondo infantil y un carrusel con películas de animación familiares y series infantiles de TMDB, con título, tipo, año, géneros y calificación. Abajo, los íconos de las apps de streaming." },
+          en: { title: "Kids session", text: "A kids' background and a carousel of family animated films and children's series from TMDB, with title, type, year, genres and rating. Below, the streaming app icons." } },
+        { src: "img/garohometv-2.webp",
+          es: { title: "La Biblioteca", text: "Filas por categoría con las tendencias del día y de la semana en TMDB. Es solo informativa: sirve para decidir qué ver." },
+          en: { title: "The Library", text: "Rows by category with the day's and week's trends on TMDB. It's for information only: it helps decide what to watch." } },
+        { src: "img/garohometv-3.webp",
+          es: { title: "Configuración para adultos", text: "Detrás de una combinación de flechas en el control: la misma cuadrícula que la del Fire TV, más el cambio entre la sesión familia y la sesión Kids." },
+          en: { title: "Adult settings", text: "Behind a combination of arrows on the remote: the same grid as the Fire TV's, plus switching between the family and Kids sessions." } },
+      ],
+      links: [], // uso familiar, sin publicar
+      es: { tag: "La pantalla de inicio de la tele de la familia.", desc: "Una pantalla de inicio para el Fire TV Stick: arriba, un carrusel con las tendencias de la semana en TMDB; abajo, una barra con Netflix, Prime Video, Spotify, la Biblioteca y el modo arte. Tiene una sesión Kids y un panel para adultos detrás de una combinación de flechas. Amazon no deja cambiar su inicio, así que GaRo se abre sola al encender y un servicio de accesibilidad la vuelve a abrir cuando aparece el de Amazon." },
+      en: { tag: "The family TV's home screen.", desc: "A home screen for the Fire TV Stick: on top, a carousel with the week's trends on TMDB; below, a bar with Netflix, Prime Video, Spotify, the Library and art mode. It has a Kids session and an adult panel behind a combination of arrows. Amazon doesn't let you change its home screen, so GaRo opens on its own at power-on and an accessibility service reopens it whenever Amazon's appears." } },
     { id: "little-galaxy", since: "2025-01", name: "Little Galaxy", platforms: ["iphone", "web"],
       stack: ["React", "TypeScript", "Capacitor"],
       imgs: ["img/little-galaxy-1.webp", "img/little-galaxy-2.webp"],
@@ -492,8 +508,8 @@ const PROFILE = {
 const CONTENT = {
   es: {
     title: "Apps, webs y otras cosas que hago en mi <em>tiempo libre</em>.",
-    filters: { all: "Todo", iphone: "iPhone", android: "Android", mac: "Mac", web: "Web", sheets: "Hojas de cálculo", ia: "IA", electricidad: "Electricidad" },
-    chips: { iphone: "iPhone", android: "Android", mac: "Mac", web: "Web", sheets: "Hojas de cálculo", ia: "IA", electricidad: "Electricidad" },
+    filters: { all: "Todo", iphone: "iPhone", android: "Android", mac: "Mac", web: "Web", sheets: "Hojas de cálculo", tv: "Fire TV", ia: "IA", electricidad: "Electricidad" },
+    chips: { iphone: "iPhone", android: "Android", mac: "Mac", web: "Web", sheets: "Hojas de cálculo", tv: "Fire TV", ia: "IA", electricidad: "Electricidad" },
     filterLabel: "Filtrar por plataforma",
     web: "Abrir web", store: "App Store", play: "Google Play", mail: "Pedirla gratis por correo", github: "Ver en GitHub",
     agents: "Los agentes", shots: "En pantalla", tools: "Herramientas", enforce: "Cómo se hace cumplir",
@@ -504,8 +520,8 @@ const CONTENT = {
   },
   en: {
     title: "Apps, sites and other things I make in my <em>free time</em>.",
-    filters: { all: "All", iphone: "iPhone", android: "Android", mac: "Mac", web: "Web", sheets: "Spreadsheets", ia: "AI", electricidad: "Electrical" },
-    chips: { iphone: "iPhone", android: "Android", mac: "Mac", web: "Web", sheets: "Spreadsheets", ia: "AI", electricidad: "Electrical" },
+    filters: { all: "All", iphone: "iPhone", android: "Android", mac: "Mac", web: "Web", sheets: "Spreadsheets", tv: "Fire TV", ia: "AI", electricidad: "Electrical" },
+    chips: { iphone: "iPhone", android: "Android", mac: "Mac", web: "Web", sheets: "Spreadsheets", tv: "Fire TV", ia: "AI", electricidad: "Electrical" },
     filterLabel: "Filter by platform",
     web: "Open site", store: "App Store", play: "Google Play", mail: "Ask for it free by email", github: "View on GitHub",
     agents: "The agents", shots: "On screen", tools: "Tools", enforce: "How it's enforced",
@@ -530,7 +546,7 @@ const agentImg = (p, a) => `${p.agentsDir || "img/agentes"}/${a.id}-${lang}.webp
 const SVG = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const ICON_COPY = SVG('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>');
 const ICON_CHECK = SVG('<path d="M5 12.5l4.5 4.5L19 7.5"/>');
-const PLATFORMS = ["all", "iphone", "android", "mac", "web", "sheets", "ia", "electricidad"];
+const PLATFORMS = ["all", "iphone", "android", "mac", "web", "sheets", "tv", "ia", "electricidad"];
 
 let lang = store.get("lang") === "en" ? "en" : "es";
 let filter = "all";
