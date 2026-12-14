@@ -112,6 +112,7 @@ dialog::backdrop { background: var(--shade); }
 .kind { font: 400 12px var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
 .sheet h2 { font: 800 34px/1.05 var(--display); letter-spacing: -.02em; margin: 4px 0 12px; }
 .sheet p { margin: 0 0 20px; color: var(--muted); max-width: 42ch; }
+.sheet p.desc { text-align: justify; hyphens: auto; }
 .links { display: flex; flex-wrap: wrap; gap: 8px; }
 .links a { text-decoration: none; color: var(--accent-ink); background: var(--accent); padding: 9px 16px; border-radius: 999px; font-weight: 600; font-size: 14px; }
 .links a + a { background: none; color: var(--ink); border: 1px solid var(--line); }
@@ -123,7 +124,7 @@ dialog::backdrop { background: var(--shade); }
 .sheet.wide p { max-width: 60ch; }
 /* Ficha con muñeco: texto justificado a la izquierda y la figura grande a la derecha */
 .intro { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 40px; align-items: center; }
-.sheet.wide .intro p { max-width: none; text-align: justify; hyphens: auto; }
+.sheet.wide .intro p { max-width: none; }
 .intro .figure { width: 100%; height: auto; display: block; }
 .sheet.wide .shots { flex-direction: column; gap: 16px; }
 .sheet.wide .shots img { width: 100%; border-radius: 12px; margin: 0; }
@@ -607,7 +608,7 @@ function fillSheet(id) {
       <img class="icon" src="${icon(p)}" alt="" width="72" height="72">
       <div class="kind">${esc(kind)}</div>
       <h2>${esc(nameOf(p))}</h2>
-      <p>${esc(p[lang].desc)}</p>
+      <p class="desc">${esc(p[lang].desc)}</p>
       <div class="made">${esc(t.madeWith)}</div>
       <div class="chips">${p.stack.map((s) => `<span>${esc(s)}</span>`).join("")}</div>
       ${p.links.length ? `<div class="links">${p.links.map((l) =>
