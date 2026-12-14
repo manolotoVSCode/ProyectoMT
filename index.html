@@ -121,6 +121,10 @@ dialog::backdrop { background: var(--shade); }
 /* Webs: capturas de escritorio, anchas y una bajo otra */
 .sheet.wide { grid-template-columns: minmax(0, 1fr); }
 .sheet.wide p { max-width: 60ch; }
+/* Ficha con muñeco: texto justificado a la izquierda y la figura grande a la derecha */
+.intro { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 40px; align-items: center; }
+.sheet.wide .intro p { max-width: none; text-align: justify; hyphens: auto; }
+.intro .figure { width: 100%; height: auto; display: block; }
 .sheet.wide .shots { flex-direction: column; gap: 16px; }
 .sheet.wide .shots img { width: 100%; border-radius: 12px; margin: 0; }
 /* Webs con explicación: cada captura en su fila, como los diagramas de los agentes */
@@ -150,6 +154,8 @@ dialog::backdrop { background: var(--shade); }
   .sheet { grid-template-columns: minmax(0, 1fr); padding: 24px 20px; }
   .shots img { width: calc(50% - 6px); }
   .sheet.wide .shots img { width: 100%; }
+  .intro { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .intro .figure { width: 120px; justify-self: center; grid-row: 1; }
   .agent { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .agent.tall { grid-template-columns: 120px minmax(0, 1fr); gap: 16px; }
 }
@@ -455,7 +461,7 @@ const PROFILE = {
           es: { role: "Cuando se cierra una decisión o se pausa un trabajo, propone en una línea una nota con fecha y motivo para la memoria de Claude. Al retomar, dice qué notas usa y las comprueba contra la fuente.", enforce: "No guarda nada sin tu aceptación y nunca propone lo que marques como privado. Usa la memoria propia de Claude, según tus ajustes.", alt: "Diagrama de memoria: al cerrar una decisión, Claude propone una nota y solo la guarda si la aceptas." },
           en: { name: "Memory", role: "When a decision is closed or work is paused, it proposes a one-line note with date and reason for Claude's memory. When you return, it says which notes it's using and checks them against the source.", enforce: "It saves nothing without your acceptance and never proposes what you mark as private. It uses Claude's own memory, under your settings.", alt: "Memory diagram: when a decision is closed, Claude proposes a note and saves it only if you accept." } },
       ] },
-    { id: "claudio", since: "2026-11-02", wide: true, name: "Claudio", platforms: ["mac", "ia"],
+    { id: "claudio", since: "2026-11-02", wide: true, name: "Claudio", platforms: ["mac", "ia"], figure: "img/founder.webp", // el muñeco de fieltro del Founder
       stack: ["Swift", "SwiftUI", "Claude Code", "Bash", "Python"],
       shots: [ // del panel 2.39, sin datos privados
         { src: "img/claudio-1.webp",
@@ -597,7 +603,7 @@ function fillSheet(id) {
   const kind = [...p.platforms.map((pf) => t.chips[pf]), p.since.slice(0, 4)].join(" · ");
   $("sheetBody").className = p.wide ? "sheet wide" : "sheet";
   $("sheet").classList.toggle("wide", !!p.wide);
-  $("sheetBody").innerHTML = `<div>
+  $("sheetBody").innerHTML = `${p.figure ? `<div class="intro">` : ""}<div>
       <img class="icon" src="${icon(p)}" alt="" width="72" height="72">
       <div class="kind">${esc(kind)}</div>
       <h2>${esc(nameOf(p))}</h2>
@@ -606,7 +612,7 @@ function fillSheet(id) {
       <div class="chips">${p.stack.map((s) => `<span>${esc(s)}</span>`).join("")}</div>
       ${p.links.length ? `<div class="links">${p.links.map((l) =>
         `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label || t[l.type])} ↗</a>`).join("")}</div>` : ""}
-    </div>
+    </div>${p.figure ? `<img class="figure" src="${esc(p.figure)}" alt="" width="279" height="720" decoding="async"></div>` : ""}
     ${p.imgs?.length ? `<div class="shots">${p.imgs.map((src, i) =>
       `<img src="${esc(src)}" alt="${esc(nameOf(p))} ${i + 1}" ${p.wide ? 'width="1280" height="800"' : 'width="540" height="1170"'} decoding="async">`).join("")}</div>` : ""}${p.shots ? `<section class="agents">
       <h3>${esc(t.shots)}</h3>${p.shots.map((s) => `
