@@ -612,7 +612,7 @@ function fillSheet(id) {
       <div class="chips">${p.stack.map((s) => `<span>${esc(s)}</span>`).join("")}</div>
       ${p.links.length ? `<div class="links">${p.links.map((l) =>
         `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label || t[l.type])} ↗</a>`).join("")}</div>` : ""}
-    </div>${p.figure ? `<img class="figure" src="${esc(p.figure)}" alt="" width="279" height="720" decoding="async"></div>` : ""}
+    </div>${p.figure ? `<img class="figure" src="${esc(p.figure)}" alt="" width="281" height="720" decoding="async"></div>` : ""}
     ${p.imgs?.length ? `<div class="shots">${p.imgs.map((src, i) =>
       `<img src="${esc(src)}" alt="${esc(nameOf(p))} ${i + 1}" ${p.wide ? 'width="1280" height="800"' : 'width="540" height="1170"'} decoding="async">`).join("")}</div>` : ""}${p.shots ? `<section class="agents">
       <h3>${esc(t.shots)}</h3>${p.shots.map((s) => `
